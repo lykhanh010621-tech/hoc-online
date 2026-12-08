@@ -8,23 +8,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif+SC:wght@600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: ấm áp, gọn gàng như một lớp học thật
-   IDEA: bảng đen + phấn trắng + con dấu đỏ
-   PICTURE: lưới video lớp học là trung tâm, bảng bên cạnh
+   IDEA: lớp học kiểu ClassIn — dải video trên cùng, bảng/màn hình chia sẻ lớn ở giữa
+   PICTURE: sân khấu chính (bảng trắng hoặc màn hình chia sẻ có thể viết lên)
    COLOUR/TYPE: xanh bảng đen, kem phấn, đỏ son; Be Vietnam Pro + Noto Serif SC
-   LAYOUT: sảnh hai cột → phòng học 2 cột, xếp chồng trên điện thoại */
+   LAYOUT: sảnh hai cột → phòng học: dải video / sân khấu + cột bài học */
 :root{--board:#1f3a32;--board2:#2a4a40;--chalk:#f6f1e4;--ink:#1d2421;--muted:#5d6b65;--red:#c8382d;--line:#d9d2bf;--card:#fffdf7;--gold:#f2b705}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--chalk);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
 h1,h2{line-height:1.1;margin:0;text-wrap:balance}
 button,input,textarea{font:inherit}
-button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px;font-weight:600}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font-weight:600}
 button:disabled{opacity:.5;cursor:default}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .pri{background:var(--red);border-color:var(--red);color:#fff}
 .hz{font-family:"Noto Serif SC",serif}
 .hide{display:none!important}
 .note{font-size:14px;color:var(--muted);margin:0}
-.row{display:flex;gap:8px;flex-wrap:wrap}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -55,7 +55,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
   <div class="lb-art">
     <div>
       <h1>Lớp học trực tuyến</h1>
-      <p>Gặp mặt qua video, cùng xem bài giảng, viết chữ chung trên một bảng và làm bài luyện tập — tất cả trong một trang.</p>
+      <p>Gặp mặt qua video, chia sẻ màn hình và viết trực tiếp lên đó, cùng xem bài giảng và làm bài luyện tập — tất cả trong một trang.</p>
     </div>
     <div class="lb-board"><span class="hz">欢迎上课</span><small>huānyíng shàngkè · Chào mừng vào lớp</small></div>
   </div>
@@ -84,32 +84,27 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 <!-- ===== PHÒNG HỌC ===== -->
 <style>
 #room{min-height:100vh;display:flex;flex-direction:column}
-.top{background:var(--board);color:var(--chalk);display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px max(2vw,12px)}
+.top{background:var(--board);color:var(--chalk);display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px max(2vw,12px)}
 .top b{font-size:18px}
 .top .sp{flex:1}
-.top button{background:transparent;color:var(--chalk);border-color:rgba(246,241,228,.35);min-height:40px}
-.pill{background:rgba(246,241,228,.12);border-radius:99px;padding:4px 12px;font-size:14px;white-space:nowrap}
-.main{flex:1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);gap:12px;padding:12px}
-.left{display:flex;flex-direction:column;gap:10px}
-#stage{background:#111;border-radius:14px;padding:8px;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));align-content:start;min-height:360px}
-.tile{position:relative;aspect-ratio:16/9;background:#2a2a2a;border-radius:10px;overflow:hidden}
+.top button{background:transparent;color:var(--chalk);border-color:rgba(246,241,228,.35);min-height:38px}
+.pill{background:rgba(246,241,228,.12);border-radius:99px;padding:3px 12px;font-size:14px;white-space:nowrap}
+#strip{display:flex;gap:8px;overflow-x:auto;padding:8px max(2vw,12px);background:#14271f;scroll-snap-type:x proximity}
+.tile{position:relative;flex:none;width:clamp(140px,15vw,210px);aspect-ratio:16/9;background:#2a2a2a;border-radius:10px;overflow:hidden;scroll-snap-align:start}
 .tile video{width:100%;height:100%;object-fit:cover;display:block}
 .tile video.mirror{transform:scaleX(-1)}
-.tile .lbl{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.65);color:#fff;padding:2px 10px;border-radius:6px;font-size:13px;max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tile .av{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:var(--board2);color:var(--chalk);font-size:48px;font-weight:800}
+.tile .lbl{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.65);color:#fff;padding:1px 8px;border-radius:6px;font-size:13px;max-width:calc(100% - 12px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile .av{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:var(--board2);color:var(--chalk);font-size:36px;font-weight:800}
 .tile.nocam .av{display:flex}
 .tile.hand{outline:4px solid var(--gold);outline-offset:-4px}
 .tile.hand .lbl::after{content:" · giơ tay";color:var(--gold)}
+.tile.sharing .lbl::after{content:" · đang chia sẻ";color:#9fe0b4}
+.main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px;padding:12px}
 .ctrl{display:flex;gap:8px;flex-wrap:wrap}
-.ctrl button[aria-pressed=true]{background:var(--board);color:var(--chalk);border-color:var(--board)}
 .ctrl button.off{background:#f8e1de;border-color:var(--red);color:var(--red)}
-.side{background:var(--card);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;overflow:hidden;min-height:420px}
-.tabs{display:flex;border-bottom:1px solid var(--line);overflow-x:auto}
-.tabs button{border:0;border-radius:0;background:none;flex:1;white-space:nowrap;color:var(--muted)}
-.tabs button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--red)}
-.pane{padding:16px;flex:1;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.ctrl button[aria-pressed=true],.ctrl button.on{background:var(--board);color:var(--chalk);border-color:var(--board)}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;font-size:15px;z-index:9;max-width:90vw}
-@media(max-width:900px){.main{grid-template-columns:1fr}}
+@media(max-width:1000px){.main{grid-template-columns:1fr}}
 </style>
 <section id="room" class="hide">
   <div class="top">
@@ -118,9 +113,48 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
     <button id="copyLink">Sao chép link mời</button>
     <button id="leave">Rời lớp</button>
   </div>
+  <div id="strip" aria-label="Video của lớp"></div>
   <div class="main">
-    <div class="left">
-      <div id="stage"></div>
+
+<!-- Sân khấu: bảng trắng / màn hình chia sẻ -->
+<style>
+#stageWrap{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+.stbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.stbar .ttl{font-weight:800;margin-right:auto}
+.stbar button{min-height:40px;padding:0 12px}
+.sw{width:34px;min-height:34px!important;height:34px;padding:0!important;border-radius:50%}
+.sw[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+#reqs{display:flex;flex-direction:column;gap:6px}
+.req{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff4d1;border:1px solid var(--gold);border-radius:10px;padding:8px 12px}
+.req span{flex:1}
+#stageBox{position:relative;width:100%;aspect-ratio:16/9;max-height:calc(100vh - 300px);background:#fff;border:2px solid var(--line);border-radius:10px;overflow:hidden;touch-action:none}
+#stageBox.screen{background:#0d0d0d;border-color:#0d0d0d}
+#stageBox video,#stageBox canvas{position:absolute;inset:0;width:100%;height:100%}
+#stageBox video{object-fit:contain}
+#cv{cursor:crosshair}
+#cv.nodraw{cursor:default}
+#stageWrap:fullscreen{border-radius:0;padding:12px}
+#stageWrap:fullscreen #stageBox{flex:1;max-height:none;aspect-ratio:auto}
+</style>
+    <div class="left" style="display:flex;flex-direction:column;gap:10px">
+      <div id="stageWrap">
+        <div class="stbar">
+          <span class="ttl" id="stTitle">Bảng trắng</span>
+          <button class="sw" data-c="#1d2421" aria-label="Bút đen" aria-pressed="false" style="background:#1d2421"></button>
+          <button class="sw" data-c="#c8382d" aria-label="Bút đỏ" aria-pressed="true" style="background:#c8382d"></button>
+          <button class="sw" data-c="#2457a6" aria-label="Bút xanh" aria-pressed="false" style="background:#2457a6"></button>
+          <button class="sw" data-c="#f2b705" aria-label="Bút vàng" aria-pressed="false" style="background:#f2b705"></button>
+          <button id="undo">Hoàn tác</button>
+          <button id="clr" class="gvOnly">Xoá nét vẽ</button>
+          <button id="grid">Ô 田字格</button>
+          <button id="drawPerm" class="gvOnly" aria-pressed="false">Cho HS viết</button>
+          <button id="stopOther" class="gvOnly hide">Dừng chia sẻ</button>
+          <button id="fs">Phóng to</button>
+        </div>
+        <div id="reqs" class="gvOnly"></div>
+        <div id="stageBox"><video id="scr" autoplay playsinline muted class="hide"></video><canvas id="bg"></canvas><canvas id="cv"></canvas></div>
+        <p class="note" id="drawNote"></p>
+      </div>
       <div class="ctrl">
         <button id="micBtn">Tắt mic</button>
         <button id="camBtn">Tắt camera</button>
@@ -130,24 +164,37 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
       </div>
       <p class="note" id="mediaNote"></p>
     </div>
-    <div class="side">
-      <div class="tabs" role="tablist">
-        <button role="tab" data-t="lesson" aria-selected="true">Bài học</button>
-        <button role="tab" data-t="board" aria-selected="false">Bảng viết</button>
-        <button role="tab" data-t="quiz" aria-selected="false">Luyện tập</button>
-        <button role="tab" data-t="edit" aria-selected="false" class="gvOnly">Soạn bài</button>
-      </div>
 
-<!-- Bài học -->
+<!-- Cột bên: bài học, luyện tập, soạn bài -->
 <style>
-.wcard{border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center;background:#fff}
-.wcard .hz{font-size:clamp(56px,7vw,84px);line-height:1.1;color:var(--board)}
-.py{font-size:22px;color:var(--red);font-weight:600}
-.mean{font-size:18px}
+.side{background:var(--card);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;overflow:hidden;min-height:420px}
+.tabs{display:flex;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{border:0;border-radius:0;background:none;flex:1;white-space:nowrap;color:var(--muted)}
+.tabs button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--red)}
+.pane{padding:16px;flex:1;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.wcard{border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center;background:#fff}
+.wcard .hz{font-size:clamp(52px,6vw,76px);line-height:1.1;color:var(--board)}
+.py{font-size:21px;color:var(--red);font-weight:600}
+.mean{font-size:17px}
 .ex{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:15px;color:var(--muted)}
 .nav{display:flex;gap:8px;align-items:center;justify-content:space-between}
 .dots{font-size:14px;color:var(--muted)}
+.qhz{font-size:60px;text-align:center;color:var(--board);line-height:1.2}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left}
+.opts .ok{background:#e3f1e6;border-color:#3d8b54}
+.opts .no{background:#f8e1de;border-color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+td.n,th.n{text-align:right;white-space:nowrap}
+#src{width:100%;min-height:240px;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:16px;line-height:1.6}
 </style>
+    <div class="side">
+      <div class="tabs" role="tablist">
+        <button role="tab" data-t="lesson" aria-selected="true">Bài học</button>
+        <button role="tab" data-t="quiz" aria-selected="false">Luyện tập</button>
+        <button role="tab" data-t="edit" aria-selected="false" class="gvOnly">Soạn bài</button>
+      </div>
       <div class="pane" data-p="lesson">
         <h2 style="font-size:20px" id="lsTitle"></h2>
         <p class="note" id="lsNote"></p>
@@ -155,40 +202,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
         <div class="nav"><button id="prev">← Trước</button><span class="dots" id="pos"></span><button id="next">Sau →</button></div>
         <button id="speak">Nghe phát âm</button>
       </div>
-
-<!-- Bảng viết -->
-<style>
-.bwrap{position:relative;aspect-ratio:1;max-height:60vh;border:2px solid var(--red);border-radius:6px;background:#fff;touch-action:none}
-.bwrap canvas{position:absolute;inset:0;width:100%;height:100%}
-.tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.sw{width:36px;min-height:36px;height:36px;padding:0;border-radius:50%}
-.sw[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
-</style>
-      <div class="pane hide" data-p="board">
-        <div class="tools">
-          <button class="sw" data-c="#1d2421" aria-label="Mực đen" aria-pressed="true" style="background:#1d2421"></button>
-          <button class="sw" data-c="#c8382d" aria-label="Mực đỏ" aria-pressed="false" style="background:#c8382d"></button>
-          <button class="sw" data-c="#2457a6" aria-label="Mực xanh" aria-pressed="false" style="background:#2457a6"></button>
-          <button id="grid">Ô 田字格</button><button id="undo">Hoàn tác</button><button id="clr" class="gvOnly">Xoá bảng</button>
-        </div>
-        <div class="bwrap"><canvas id="bg"></canvas><canvas id="cv"></canvas></div>
-        <p class="note">Bảng dùng chung: ai viết thì cả lớp đều thấy. Chỉ giáo viên xoá được cả bảng.</p>
-      </div>
-
-<!-- Luyện tập -->
-<style>
-.qhz{font-size:64px;text-align:center;color:var(--board);line-height:1.2}
-.opts{display:grid;gap:8px}
-.opts button{text-align:left}
-.opts .ok{background:#e3f1e6;border-color:#3d8b54}
-.opts .no{background:#f8e1de;border-color:var(--red)}
-.score{font-weight:600}
-table{width:100%;border-collapse:collapse;font-size:15px}
-td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
-td.n,th.n{text-align:right;white-space:nowrap}
-</style>
       <div class="pane hide" data-p="quiz">
-        <div class="nav"><span class="score" id="score">Điểm: 0/0</span><button id="qNew">Làm lại</button></div>
+        <div class="nav"><b id="score">Điểm: 0/0</b><button id="qNew">Làm lại</button></div>
         <p style="margin:0">Chọn nghĩa đúng của từ:</p>
         <div class="qhz hz" id="qhz"></div>
         <div class="opts" id="opts"></div>
@@ -196,11 +211,6 @@ td.n,th.n{text-align:right;white-space:nowrap}
         <div class="gvOnly"><h2 style="font-size:18px;margin-top:8px">Điểm của cả lớp</h2>
           <table><thead><tr><th>Học sinh</th><th class="n">Đúng</th><th class="n">Đã làm</th></tr></thead><tbody id="scoreBody"><tr><td colspan="3" class="note">Chưa có ai làm bài.</td></tr></tbody></table></div>
       </div>
-
-<!-- Soạn bài -->
-<style>
-#src{width:100%;min-height:260px;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:16px;line-height:1.6}
-</style>
       <div class="pane hide" data-p="edit">
         <label for="ttl" style="font-weight:600">Tên bài</label>
         <input id="ttl" style="min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px">
@@ -215,8 +225,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
 <div id="toast" class="hide"></div>
 
 <script type="module">
-/* ================== DÁN CẤU HÌNH FIREBASE Ở ĐÂY ==================
-   Firebase Console → Project settings → Your apps → Web app → firebaseConfig */
+/* ================== DÁN CẤU HÌNH FIREBASE Ở ĐÂY ================== */
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyATcQn0KJF9g1N80zpQbVWgHiFXFIO7-8I",
   authDomain: "hoc-e4f63.firebaseapp.com",
@@ -235,7 +244,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}]};
-function toast(t){const el=$('#toast');el.textContent=t;el.classList.remove('hide');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.add('hide'),3500)}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.remove('hide');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.add('hide'),4000)}
 
 const SAMPLE={title:'Bài 1 · 你好 Xin chào',text:[
 '你好 | nǐ hǎo | xin chào | 你好！我是安。',
@@ -252,10 +261,10 @@ let db=null, auth=null;
 if(configured){const app=initializeApp(FIREBASE_CONFIG);db=getFirestore(app);auth=getAuth(app)}
 else $('#cfgWarn').classList.remove('hide');
 
-let role='hs', name='', code='', myId='', joinedAt=0, roomRef=null;
-let words=[], idx=0, curText='', boardV=1, lastMute=0;
-let local=null, cam=null, screenTrack=null, micOn=true, hand=false, camBusy=false;
-const pcs=new Map(), tiles=new Map(), pendingIce=new Map(), unsubs=[];
+let role='hs', name='', code='', myId='', joinedAt=0, roomRef=null, roomData={};
+let words=[], idx=0, curText='', lastMute=0;
+let local=null, cam=null, screenTrack=null, myScreenStream=null, micOn=true, hand=false, camBusy=false, myReq=false;
+const pcs=new Map(), tiles=new Map(), pendingIce=new Map(), unsubs=[], peerInfo=new Map();
 let chain=Promise.resolve(), timers=[];
 
 /* ---------- Sảnh ---------- */
@@ -285,14 +294,8 @@ $('#joinForm').addEventListener('submit',async e=>{
   try{ await enterRoom(wantCam,wantMic); }
   catch(err){ console.error(err); $('#joinMsg').textContent='Không vào được lớp: '+(err.code||err.message); $('#joinBtn').disabled=false; showLobby(); }
 });
-
-async function getMic(){
-  try{return await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){}
-  return null;
-}
-const camTrack=()=>cam;
+async function getMic(){try{return await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){return null}}
 const micTrack=()=>local?.getAudioTracks()[0]||null;
-const outVideo=()=>screenTrack||camTrack();
 
 /* ---------- Vào phòng ---------- */
 async function enterRoom(wantCam,wantMic){
@@ -300,9 +303,9 @@ async function enterRoom(wantCam,wantMic){
   joinedAt=Date.now(); roomRef=doc(db,'rooms',code);
   if(role==='gv'){
     const s=await getDoc(roomRef);
-    if(!s.exists()) await setDoc(roomRef,{lesson:SAMPLE,idx:0,boardV:1,createdAt:Date.now()});
+    if(!s.exists()) await setDoc(roomRef,{lesson:SAMPLE,idx:0,boardV:1,share:null,shareAllow:null,studentDraw:false,createdAt:Date.now()});
   }
-  await setDoc(doc(db,'rooms',code,'peers',myId),{name,role,hand:false,cam:false,joinedAt,lastSeen:Date.now()});
+  await setDoc(doc(db,'rooms',code,'peers',myId),{name,role,hand:false,cam:false,shareReq:false,joinedAt,lastSeen:Date.now()});
 
   $('#lobby').classList.add('hide'); $('#room').classList.remove('hide');
   $('#joinBtn').disabled=false; $('#joinMsg').textContent='';
@@ -321,9 +324,9 @@ async function enterRoom(wantCam,wantMic){
   const t0=Date.now();
   timers.push(setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);
     $('#clock').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000));
-  timers.push(setInterval(()=>updateDoc(doc(db,'rooms',code,'peers',myId),{lastSeen:Date.now()}).catch(()=>{}),30000));
+  timers.push(setInterval(()=>updatePeer({lastSeen:Date.now()}),30000));
 
-  setLesson(SAMPLE);
+  setLesson(SAMPLE); updateStage();
   unsubs.push(onSnapshot(roomRef,onRoom));
   unsubs.push(onSnapshot(collection(db,'rooms',code,'peers'),onPeers));
   unsubs.push(onSnapshot(query(collection(db,'rooms',code,'signals'),where('to','==',myId)),snap=>{
@@ -334,51 +337,66 @@ async function enterRoom(wantCam,wantMic){
   unsubs.push(onSnapshot(query(collection(db,'rooms',code,'strokes'),orderBy('ts')),snap=>{
     remote=snap.docs.map(d=>({id:d.id,...d.data()})); redraw(); }));
   if(role==='gv') unsubs.push(onSnapshot(collection(db,'rooms',code,'scores'),renderScores));
-  sizeBoard();
+  sizeStage();
 }
+const updatePeer=patch=>{if(myId)updateDoc(doc(db,'rooms',code,'peers',myId),patch).catch(()=>{})};
 
 function onRoom(s){
   const d=s.data(); if(!d) return;
+  const prevAllow=roomData.shareAllow; roomData=d;
   if(d.lesson&&d.lesson.text!==curText) setLesson(d.lesson);
   idx=Math.max(0,Math.min(d.idx||0,words.length-1)); showWord();
-  if(d.boardV&&d.boardV!==boardV){boardV=d.boardV;redraw()}
   if(role==='hs'&&d.muteAll&&d.muteAll>joinedAt&&d.muteAll!==lastMute){lastMute=d.muteAll;setMic(false);toast('Giáo viên đã tắt mic cả lớp')}
+  if(screenTrack&&d.share?.by!==myId){stopShare(false);if(role==='hs')toast('Cô giáo đã dừng chia sẻ màn hình của bạn')}
+  if(role==='hs'&&d.shareAllow===myId&&prevAllow!==myId){myReq=false;toast('Cô giáo đã cho phép — bấm “Chia sẻ màn hình” để bắt đầu')}
+  updateCtrl(); updateStage();
 }
 
 /* ---------- Video: kết nối trực tiếp giữa các máy ---------- */
 function tileFor(id,label){
   let t=tiles.get(id);
-  if(!t){const el=document.createElement('div');el.className='tile';
+  if(!t){const el=document.createElement('div');el.className='tile nocam';
     const v=document.createElement('video');v.autoplay=true;v.playsInline=true;
-    const l=document.createElement('span');l.className='lbl';
-    const av=document.createElement('div');av.className='av';el.append(v,av,l);
-    if(id===myId)$('#stage').prepend(el);else $('#stage').append(el);
+    const av=document.createElement('div');av.className='av';
+    const l=document.createElement('span');l.className='lbl';el.append(v,av,l);
+    if(id===myId)$('#strip').prepend(el);else $('#strip').append(el);
     t={el,v,l,av};tiles.set(id,t)}
-  if(label!=null){t.l.textContent=label;t.av.textContent=(label.replace(/^GV · /,'').trim().split(/\s+/).pop()||'?').charAt(0).toUpperCase()}
+  if(label!=null){t.l.textContent=label;t.av.textContent=(label.replace(/^GV · /,'').replace(/\(bạn\)/,'').trim().split(/\s+/).pop()||'?').charAt(0).toUpperCase()}
   return t;
 }
 function onPeers(snap){
   const now=Date.now(), live=new Map();
-  snap.forEach(d=>{const p=d.data(); if(d.id!==myId&&now-(p.lastSeen||0)<90000) live.set(d.id,p)});
+  snap.forEach(d=>{const p=d.data(); if(d.id===myId){onMyPeer(p);return} if(now-(p.lastSeen||0)<90000) live.set(d.id,p)});
   for(const [id,p] of live){
-    const t=tileFor(id,(p.role==='gv'?'GV · ':'')+p.name); t.el.classList.toggle('hand',!!p.hand); t.el.classList.toggle('nocam',!p.cam);
+    const t=tileFor(id,(p.role==='gv'?'GV · ':'')+p.name);
+    t.el.classList.toggle('hand',!!p.hand); t.el.classList.toggle('nocam',!p.cam);
     if(!pcs.has(id)&&myId<id) call(id).catch(err=>console.warn('call',err));
   }
   for(const id of [...tiles.keys()]) if(id!==myId&&!live.has(id)) dropPeer(id);
+  peerInfo.clear(); live.forEach((p,id)=>peerInfo.set(id,p));
   $('#count').textContent=(live.size+1)+' người';
+  renderReqs(); updateStage();
+}
+function onMyPeer(p){
+  if(role==='hs'&&myReq&&!p.shareReq&&roomData.shareAllow!==myId){myReq=false;updateCtrl();toast('Cô giáo chưa cho phép chia sẻ màn hình')}
 }
 function makePC(id){
   closePC(id);
-  const pc=new RTCPeerConnection(ICE), st={pc,rs:new MediaStream(),aTx:null,vTx:null};
+  const pc=new RTCPeerConnection(ICE), st={pc,rs:new MediaStream(),screen:null,tx:[]};
   pc.onicecandidate=e=>{if(e.candidate)send(id,'ice',e.candidate.toJSON())};
-  pc.ontrack=e=>{st.rs.addTrack(e.track);const t=tileFor(id);t.v.srcObject=st.rs;t.v.play().catch(()=>{})};
+  pc.ontrack=e=>{
+    const i=pc.getTransceivers().indexOf(e.transceiver);
+    if(i===2){st.screen=new MediaStream([e.track]);updateStage();return}
+    st.rs.addTrack(e.track);const t=tileFor(id);t.v.srcObject=st.rs;t.v.play().catch(()=>{});
+  };
   pc.onconnectionstatechange=()=>{if(pc.connectionState==='failed')closePC(id)};
   pcs.set(id,st); return st;
 }
+/* 3 kênh mỗi kết nối: 0 = mic, 1 = camera, 2 = màn hình chia sẻ */
+const myTracks=()=>[micTrack(),cam,screenTrack];
 async function call(id){
-  const st=makePC(id), ms=local||new MediaStream();
-  st.aTx=st.pc.addTransceiver(micTrack()||'audio',{direction:'sendrecv',streams:[ms]});
-  st.vTx=st.pc.addTransceiver(outVideo()||'video',{direction:'sendrecv',streams:[ms]});
+  const st=makePC(id), ms=new MediaStream();
+  st.tx=myTracks().map((t,i)=>st.pc.addTransceiver(t||(i?'video':'audio'),{direction:'sendrecv',streams:[ms]}));
   const o=await st.pc.createOffer(); await st.pc.setLocalDescription(o);
   send(id,'offer',{type:o.type,sdp:o.sdp});
 }
@@ -386,10 +404,8 @@ async function onSignal(s){
   const d=JSON.parse(s.data), id=s.from;
   if(s.type==='offer'){
     const st=makePC(id); await st.pc.setRemoteDescription(d);
-    const tx=st.pc.getTransceivers();
-    st.aTx=tx.find(t=>t.receiver.track.kind==='audio'); st.vTx=tx.find(t=>t.receiver.track.kind==='video');
-    if(st.aTx){st.aTx.direction='sendrecv';await st.aTx.sender.replaceTrack(micTrack())}
-    if(st.vTx){st.vTx.direction='sendrecv';await st.vTx.sender.replaceTrack(outVideo())}
+    st.tx=st.pc.getTransceivers().slice(0,3); const mt=myTracks();
+    for(let i=0;i<st.tx.length;i++){st.tx[i].direction='sendrecv';await st.tx[i].sender.replaceTrack(mt[i]||null)}
     const a=await st.pc.createAnswer(); await st.pc.setLocalDescription(a);
     send(id,'answer',{type:a.type,sdp:a.sdp}); await flushIce(id);
   }else if(s.type==='answer'){
@@ -405,35 +421,68 @@ async function flushIce(id){const st=pcs.get(id),q=pendingIce.get(id)||[];pendin
 function send(to,type,data){addDoc(collection(db,'rooms',code,'signals'),{from:myId,to,type,data:JSON.stringify(data),ts:Date.now()}).catch(err=>console.warn('send',err))}
 function closePC(id){const st=pcs.get(id);if(st){try{st.pc.close()}catch(e){}pcs.delete(id)}}
 function dropPeer(id){closePC(id);pendingIce.delete(id);const t=tiles.get(id);if(t){t.el.remove();tiles.delete(id)}}
+async function setSending(i,track){for(const st of pcs.values()) if(st.tx[i]) await st.tx[i].sender.replaceTrack(track).catch(()=>{})}
 
-/* ---------- Nút điều khiển ---------- */
+/* ---------- Mic / camera ---------- */
+function setMic(on){const t=micTrack();micOn=!!t&&on;if(t)t.enabled=micOn;updateCtrl()}
+$('#micBtn').addEventListener('click',()=>setMic(!micOn));
+async function startCam(){camBusy=true;updateCtrl();
+  try{const s=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:360},frameRate:{ideal:15}}});
+    cam=s.getVideoTracks()[0]; await setSending(1,cam);
+    const me=tiles.get(myId); me.v.srcObject=new MediaStream([cam]); me.el.classList.remove('nocam');}
+  catch(e){toast('Không mở được camera — kiểm tra quyền camera của trình duyệt.')}
+  camBusy=false;updateCtrl();updatePeer({cam:!!cam});}
+async function stopCam(){if(cam){cam.stop();cam=null} await setSending(1,null);
+  const me=tiles.get(myId); me.v.srcObject=null; me.el.classList.add('nocam'); updateCtrl(); updatePeer({cam:false});}
+$('#camBtn').addEventListener('click',()=>cam?stopCam():startCam());
+
+/* ---------- Chia sẻ màn hình (học sinh cần cô cho phép) ---------- */
+const allowed=()=>role==='gv'||roomData.shareAllow===myId;
 function updateCtrl(){
   $('#micBtn').textContent=micOn?'Tắt mic':'Bật mic'; $('#micBtn').classList.toggle('off',!micOn); $('#micBtn').disabled=!micTrack();
   $('#camBtn').textContent=cam?'Tắt camera':'Bật camera'; $('#camBtn').classList.toggle('off',!cam); $('#camBtn').disabled=camBusy;
-  $('#shareBtn').textContent=screenTrack?'Dừng chia sẻ':'Chia sẻ màn hình'; $('#shareBtn').setAttribute('aria-pressed',!!screenTrack);
+  const b=$('#shareBtn'); b.classList.remove('on');
+  if(screenTrack){b.textContent='Dừng chia sẻ';b.classList.add('on')}
+  else if(allowed()){b.textContent='Chia sẻ màn hình';if(role==='hs')b.classList.add('on')}
+  else if(myReq) b.textContent='Đang chờ cô cho phép… (bấm để huỷ)';
+  else b.textContent='Xin chia sẻ màn hình';
 }
-function setMic(on){const t=micTrack();micOn=!!t&&on;if(t)t.enabled=micOn;updateCtrl()}
-$('#micBtn').addEventListener('click',()=>setMic(!micOn));
-const pushCam=()=>{if(myId)updateDoc(doc(db,'rooms',code,'peers',myId),{cam:!!outVideo()}).catch(()=>{})};
-async function startCam(){camBusy=true;updateCtrl();
-  try{const s=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:360},frameRate:{ideal:15}}});
-    cam=s.getVideoTracks()[0]; if(!screenTrack) await setOutVideo(cam);}
-  catch(e){toast('Không mở được camera — kiểm tra quyền camera của trình duyệt.')}
-  camBusy=false;updateCtrl();pushCam();}
-async function stopCam(){if(cam){cam.stop();cam=null} if(!screenTrack) await setOutVideo(null); updateCtrl();pushCam();}
-$('#camBtn').addEventListener('click',()=>cam?stopCam():startCam());
-async function setOutVideo(track){for(const st of pcs.values()) if(st.vTx) await st.vTx.sender.replaceTrack(track).catch(()=>{});
-  const me=tiles.get(myId); if(!me)return; me.v.srcObject=track?new MediaStream([track]):null;
-  me.v.classList.toggle('mirror',!screenTrack); me.el.classList.toggle('nocam',!track);}
 $('#shareBtn').addEventListener('click',async()=>{
-  if(screenTrack){screenTrack.stop();screenTrack=null;await setOutVideo(camTrack());updateCtrl();pushCam();return}
-  try{const s=await navigator.mediaDevices.getDisplayMedia({video:true});screenTrack=s.getVideoTracks()[0];
-    screenTrack.onended=async()=>{screenTrack=null;await setOutVideo(camTrack());updateCtrl();pushCam()};
-    await setOutVideo(screenTrack);updateCtrl();pushCam();}
-  catch(e){toast('Không chia sẻ được màn hình (điện thoại thường không hỗ trợ).')}
+  if(screenTrack) return stopShare(true);
+  if(allowed()) return startShare();
+  myReq=!myReq; updatePeer({shareReq:myReq}); updateCtrl();
+  if(myReq) toast('Đã gửi yêu cầu, chờ cô giáo cho phép');
 });
+async function startShare(){
+  if(!navigator.mediaDevices?.getDisplayMedia){toast('Thiết bị này không hỗ trợ chia sẻ màn hình (điện thoại thường không có).');return}
+  try{const s=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:10}}});
+    screenTrack=s.getVideoTracks()[0]; myScreenStream=new MediaStream([screenTrack]);
+    screenTrack.onended=()=>stopShare(true);
+    await setSending(2,screenTrack);
+    await updateDoc(roomRef,{share:{by:myId,name,id:Date.now().toString(36)}});
+  }catch(e){if(screenTrack)stopShare(true);else toast('Chưa chia sẻ được màn hình.')}
+  updateCtrl();
+}
+async function stopShare(updateRoom){
+  if(screenTrack){screenTrack.onended=null;screenTrack.stop();screenTrack=null;myScreenStream=null}
+  await setSending(2,null);
+  if(updateRoom&&roomData.share?.by===myId) await updateDoc(roomRef,{share:null,shareAllow:null}).catch(()=>{});
+  updateCtrl(); updateStage();
+}
+function renderReqs(){
+  if(role!=='gv')return;
+  const list=[...peerInfo].filter(([,p])=>p.shareReq);
+  $('#reqs').innerHTML=list.map(([id,p])=>'<div class="req"><span><b>'+esc(p.name)+'</b> xin chia sẻ màn hình</span><button class="pri" data-ok="'+esc(id)+'">Cho phép</button><button data-no="'+esc(id)+'">Từ chối</button></div>').join('');
+}
+$('#reqs').addEventListener('click',e=>{
+  const ok=e.target.dataset.ok, no=e.target.dataset.no, id=ok||no; if(!id)return;
+  if(ok) updateDoc(roomRef,{shareAllow:id}).catch(()=>{});
+  updateDoc(doc(db,'rooms',code,'peers',id),{shareReq:false}).catch(()=>{});
+});
+$('#stopOther').addEventListener('click',()=>updateDoc(roomRef,{share:null,shareAllow:null}).catch(()=>{}));
+
 $('#handBtn').addEventListener('click',()=>{hand=!hand;$('#handBtn').setAttribute('aria-pressed',hand);
-  updateDoc(doc(db,'rooms',code,'peers',myId),{hand}).catch(()=>{});tiles.get(myId).el.classList.toggle('hand',hand)});
+  updatePeer({hand});tiles.get(myId).el.classList.toggle('hand',hand)});
 $('#muteAll').addEventListener('click',()=>{updateDoc(roomRef,{muteAll:Date.now()});toast('Đã tắt mic của học sinh')});
 $('#copyLink').addEventListener('click',async()=>{
   const link=location.origin+location.pathname+'?lop='+code;
@@ -442,22 +491,86 @@ $('#copyLink').addEventListener('click',async()=>{
 
 function showLobby(){$('#room').classList.add('hide');$('#lobby').classList.remove('hide')}
 async function leave(){
+  if(screenTrack) await stopShare(true);
+  if(myReq) updatePeer({shareReq:false});
   unsubs.splice(0).forEach(u=>u()); timers.splice(0).forEach(clearInterval);
   for(const id of [...tiles.keys()]) dropPeer(id);
-  if(screenTrack){screenTrack.stop();screenTrack=null}
   if(local){local.getTracks().forEach(t=>t.stop());local=null}
   if(cam){cam.stop();cam=null}
   if(myId) await deleteDoc(doc(db,'rooms',code,'peers',myId)).catch(()=>{});
-  myId=''; hand=false; $('#handBtn').setAttribute('aria-pressed',false); showLobby();
+  myId=''; hand=false; myReq=false; roomData={}; $('#handBtn').setAttribute('aria-pressed',false); showLobby();
 }
 $('#leave').addEventListener('click',leave);
 addEventListener('pagehide',()=>{if(myId)deleteDoc(doc(db,'rooms',code,'peers',myId)).catch(()=>{})});
+
+/* ---------- Sân khấu: bảng trắng hoặc màn hình chia sẻ, đều viết được ---------- */
+const box=$('#stageBox'), scr=$('#scr'), cv=$('#cv'), bg=$('#bg'), ctx=cv.getContext('2d'), bctx=bg.getContext('2d');
+let mode='board', layer='board', color='#c8382d', remote=[], cur=null, showGrid=true; const mine=[];
+const canDraw=()=>role==='gv'||!!roomData.studentDraw;
+function updateStage(){
+  const sh=roomData.share;
+  if(sh){
+    mode='screen'; layer='s-'+sh.id;
+    const stream=sh.by===myId?myScreenStream:pcs.get(sh.by)?.screen||null;
+    if(scr.srcObject!==stream){scr.srcObject=stream;scr.play().catch(()=>{})}
+    $('#stTitle').textContent=sh.by===myId?'Bạn đang chia sẻ màn hình':'Màn hình của '+sh.name;
+  }else{mode='board';layer='board';if(scr.srcObject)scr.srcObject=null;$('#stTitle').textContent='Bảng trắng'}
+  scr.classList.toggle('hide',mode!=='screen'); box.classList.toggle('screen',mode==='screen');
+  $('#grid').classList.toggle('hide',mode!=='board');
+  if(role==='gv') $('#stopOther').classList.toggle('hide',!sh||sh.by===myId);
+  for(const [id,t] of tiles) t.el.classList.toggle('sharing',!!sh&&sh.by===id);
+  $('#drawPerm').setAttribute('aria-pressed',!!roomData.studentDraw);
+  $('#drawPerm').textContent=roomData.studentDraw?'HS đang được viết':'Cho HS viết';
+  cv.classList.toggle('nodraw',!canDraw());
+  $('#drawNote').textContent=role==='gv'?(mode==='screen'?'Bạn có thể viết, khoanh, gạch chân trực tiếp lên màn hình đang chia sẻ — cả lớp đều thấy.':'Bảng trắng dùng chung. Bấm “Cho HS viết” nếu muốn học sinh cùng viết.')
+    :(canDraw()?'Cô giáo đã cho phép bạn viết lên bảng.':'Chỉ cô giáo viết được lên bảng.');
+  drawGrid(); redraw();
+}
+function sizeStage(){const r=box.getBoundingClientRect();if(!r.width)return;const d=devicePixelRatio||1;
+  [cv,bg].forEach(c=>{c.width=Math.round(r.width*d);c.height=Math.round(r.height*d)});drawGrid();redraw()}
+function region(){const W=cv.width,H=cv.height;
+  if(mode==='screen'&&scr.videoWidth){const s=Math.min(W/scr.videoWidth,H/scr.videoHeight),w=scr.videoWidth*s,h=scr.videoHeight*s;return{x:(W-w)/2,y:(H-h)/2,w,h}}
+  return{x:0,y:0,w:W,h:H}}
+function drawGrid(){const W=bg.width,H=bg.height;bctx.clearRect(0,0,W,H);if(mode!=='board'||!showGrid)return;
+  const s=H*.62,n=Math.max(1,Math.floor(W*.94/s)),x0=(W-n*s)/2,y0=(H-s)/2;
+  bctx.strokeStyle='rgba(200,56,45,.7)';bctx.lineWidth=2;bctx.setLineDash([]);bctx.strokeRect(x0,y0,n*s,s);
+  bctx.beginPath();for(let i=1;i<n;i++){bctx.moveTo(x0+i*s,y0);bctx.lineTo(x0+i*s,y0+s)}bctx.stroke();
+  bctx.strokeStyle='rgba(200,56,45,.35)';bctx.lineWidth=1.5;bctx.setLineDash([10,8]);bctx.beginPath();
+  for(let i=0;i<n;i++){const x=x0+i*s;bctx.moveTo(x+s/2,y0);bctx.lineTo(x+s/2,y0+s);bctx.moveTo(x,y0+s/2);bctx.lineTo(x+s,y0+s/2);
+    bctx.moveTo(x,y0);bctx.lineTo(x+s,y0+s);bctx.moveTo(x+s,y0);bctx.lineTo(x,y0+s)}
+  bctx.stroke();bctx.setLineDash([])}
+function drawStroke(c,lw,p){const R=region();ctx.strokeStyle=c;ctx.lineWidth=Math.max(2,R.h*lw);ctx.lineCap='round';ctx.lineJoin='round';
+  ctx.beginPath();for(let i=0;i<p.length;i+=2){const x=R.x+p[i]*R.w,y=R.y+p[i+1]*R.h;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+  if(p.length===2)ctx.lineTo(R.x+p[0]*R.w+.1,R.y+p[1]*R.h);ctx.stroke()}
+function redraw(){ctx.clearRect(0,0,cv.width,cv.height);
+  remote.filter(s=>s.layer===layer&&s.v===(roomData.boardV||1)).forEach(s=>drawStroke(s.c,s.lw||.015,s.p));
+  if(cur)drawStroke(cur.c,cur.lw,cur.p)}
+const pt=e=>{const r=cv.getBoundingClientRect(),d=cv.width/r.width,R=region();
+  return[+(((e.clientX-r.left)*d-R.x)/R.w).toFixed(4),+(((e.clientY-r.top)*d-R.y)/R.h).toFixed(4)]};
+cv.addEventListener('pointerdown',e=>{if(!myId)return;if(!canDraw()){toast('Chỉ cô giáo viết được lên bảng.');return}
+  cv.setPointerCapture(e.pointerId);cur={c:color,lw:mode==='screen'?.006:.014,p:pt(e),layer};redraw()});
+cv.addEventListener('pointermove',e=>{if(!cur)return;cur.p.push(...pt(e));redraw()});
+async function endStroke(){if(!cur)return;const s=cur;cur=null;
+  const v=roomData.boardV||1; remote.push({id:'tmp',...s,v});redraw();
+  try{const r=await addDoc(collection(db,'rooms',code,'strokes'),{c:s.c,lw:s.lw,p:s.p.slice(0,4000),layer:s.layer,v,by:myId,ts:Date.now()});mine.push(r.id)}
+  catch(e){toast('Không lưu được nét vẽ')}}
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,endStroke));
+$$('.sw').forEach(b=>b.addEventListener('click',()=>{color=b.dataset.c;$$('.sw').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+$('#undo').addEventListener('click',()=>{const id=mine.pop();if(id)deleteDoc(doc(db,'rooms',code,'strokes',id)).catch(()=>{})});
+$('#grid').addEventListener('click',()=>{showGrid=!showGrid;drawGrid()});
+$('#drawPerm').addEventListener('click',()=>updateDoc(roomRef,{studentDraw:!roomData.studentDraw}).catch(()=>{}));
+$('#clr').addEventListener('click',async()=>{await updateDoc(roomRef,{boardV:Date.now()});
+  try{const old=await getDocs(collection(db,'rooms',code,'strokes'));const b=writeBatch(db);old.docs.slice(0,450).forEach(d=>b.delete(d.ref));await b.commit()}catch(e){}});
+$('#fs').addEventListener('click',async()=>{const w=$('#stageWrap');
+  try{if(document.fullscreenElement)await document.exitFullscreen();else await w.requestFullscreen()}catch(e){toast('Trình duyệt không cho phóng to toàn màn hình.')}});
+document.addEventListener('fullscreenchange',()=>{$('#fs').textContent=document.fullscreenElement?'Thu nhỏ':'Phóng to';setTimeout(sizeStage,100)});
+['loadedmetadata','resize'].forEach(t=>scr.addEventListener(t,redraw));
+const ro=new ResizeObserver(sizeStage);ro.observe(box);
 
 /* Tabs */
 $$('.tabs button').forEach(b=>b.addEventListener('click',()=>{
   $$('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
   $$('.pane').forEach(p=>p.classList.toggle('hide',p.dataset.p!==b.dataset.t));
-  if(b.dataset.t==='board')sizeBoard();
 }));
 
 /* ---------- Bài học (đồng bộ theo giáo viên) ---------- */
@@ -472,8 +585,6 @@ function showWord(){const w=words[idx];if(!w){$('#wcard').textContent='Chưa có
 const goTo=i=>{if(!words.length)return;updateDoc(roomRef,{idx:(i+words.length)%words.length})};
 $('#prev').addEventListener('click',()=>goTo(idx-1));
 $('#next').addEventListener('click',()=>goTo(idx+1));
-document.addEventListener('keydown',e=>{if(role!=='gv'||$('#room').classList.contains('hide')||$('[data-p=lesson]').classList.contains('hide')||/INPUT|TEXTAREA/.test(e.target.tagName))return;
-  if(e.key==='ArrowRight')goTo(idx+1);if(e.key==='ArrowLeft')goTo(idx-1)});
 function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=.8;
   const v=speechSynthesis.getVoices().find(v=>/zh[-_]CN/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
 $('#speak').addEventListener('click',()=>words[idx]&&say(words[idx].hz));
@@ -483,34 +594,6 @@ $('#save').addEventListener('click',async()=>{const L={title:$('#ttl').value.tri
   if(!parse(L.text).length){$('#saveNote').textContent='Chưa có dòng từ vựng hợp lệ.';return}
   await updateDoc(roomRef,{lesson:L,idx:0});$('#saveNote').textContent='Đã gửi bài “'+L.title+'” cho cả lớp.'});
 $('#reset').addEventListener('click',async()=>{await updateDoc(roomRef,{lesson:SAMPLE,idx:0});$('#saveNote').textContent='Đã quay về bài mẫu.'});
-
-/* ---------- Bảng viết dùng chung ---------- */
-const cv=$('#cv'),bg=$('#bg'),ctx=cv.getContext('2d'),bctx=bg.getContext('2d');
-let color='#1d2421',remote=[],cur=null,showGrid=true;const mine=[];
-function sizeBoard(){const r=cv.getBoundingClientRect();if(!r.width)return;const d=devicePixelRatio||1;
-  [cv,bg].forEach(c=>{c.width=r.width*d;c.height=r.height*d});drawGrid();redraw()}
-function drawGrid(){const W=bg.width,H=bg.height;bctx.clearRect(0,0,W,H);if(!showGrid)return;
-  bctx.strokeStyle='rgba(200,56,45,.45)';bctx.lineWidth=1.5;bctx.setLineDash([10,8]);bctx.beginPath();
-  bctx.moveTo(W/2,0);bctx.lineTo(W/2,H);bctx.moveTo(0,H/2);bctx.lineTo(W,H/2);
-  bctx.moveTo(0,0);bctx.lineTo(W,H);bctx.moveTo(W,0);bctx.lineTo(0,H);bctx.stroke();bctx.setLineDash([])}
-function drawFlat(c,p){const W=cv.width,H=cv.height;ctx.strokeStyle=c;ctx.lineWidth=W*.022;ctx.lineCap='round';ctx.lineJoin='round';
-  ctx.beginPath();for(let i=0;i<p.length;i+=2){const x=p[i]*W,y=p[i+1]*H;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}
-  if(p.length===2)ctx.lineTo(p[0]*W+.1,p[1]*H);ctx.stroke()}
-function redraw(){ctx.clearRect(0,0,cv.width,cv.height);remote.filter(s=>s.v===boardV).forEach(s=>drawFlat(s.c,s.p));if(cur)drawFlat(cur.c,cur.p)}
-const pt=e=>{const r=cv.getBoundingClientRect();return[+((e.clientX-r.left)/r.width).toFixed(3),+((e.clientY-r.top)/r.height).toFixed(3)]};
-cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);cur={c:color,p:pt(e)};redraw()});
-cv.addEventListener('pointermove',e=>{if(!cur)return;cur.p.push(...pt(e));redraw()});
-async function endStroke(){if(!cur)return;const s=cur;cur=null;
-  if(!db||!myId){redraw();return}
-  remote.push({id:'tmp',c:s.c,p:s.p,v:boardV});redraw();
-  try{const r=await addDoc(collection(db,'rooms',code,'strokes'),{c:s.c,p:s.p.slice(0,4000),v:boardV,by:myId,ts:Date.now()});mine.push(r.id)}catch(e){toast('Không lưu được nét vẽ')}}
-['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,endStroke));
-$$('.sw').forEach(b=>b.addEventListener('click',()=>{color=b.dataset.c;$$('.sw').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
-$('#undo').addEventListener('click',()=>{const id=mine.pop();if(id)deleteDoc(doc(db,'rooms',code,'strokes',id)).catch(()=>{})});
-$('#grid').addEventListener('click',()=>{showGrid=!showGrid;drawGrid()});
-$('#clr').addEventListener('click',async()=>{await updateDoc(roomRef,{boardV:Date.now()});
-  try{const old=await getDocs(collection(db,'rooms',code,'strokes'));const b=writeBatch(db);old.docs.slice(0,450).forEach(d=>b.delete(d.ref));await b.commit()}catch(e){}});
-const ro=new ResizeObserver(sizeBoard);ro.observe(cv);
 
 /* ---------- Luyện tập + điểm ---------- */
 let order=[],qi=0,right=0,done=0,lock=false;
